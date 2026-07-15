@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Paulo - Sobre Mim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <div class="page-flip-overlay"></div>
+    <button id="dark-mode-toggle" aria-label="Alternar modo escuro">🌙</button>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Sampa<span>Explore</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pontos.html">Pontos Turísticos</a></li>
+                    <li><a href="sobre.html" class="active">Sobre Mim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="sobre-container">
+            <div class="sobre-foto-wrapper">
+                <img class="sobre-foto" src="./imagens/WhatsApp Image 2026-07-15 at 19.05.55.jpeg" alt="Foto do Desenvolvedor">
+            </div>
+            
+            <div class="sobre-texto">
+                <h2>Olá, eu sou o desenvolvedor!</h2>
+                <p>Sou estudante/entusiasta de tecnologia e criei este projeto para exercitar minhas habilidades de desenvolvimento web, utilizando conceitos de estruturação de semântica com <strong>HTML5</strong> e estilização moderna via <strong>CSS3</strong>.</p>
+                <br>
+                <p>Escolhi São Paulo como tema deste projeto pois a cidade me fascina por sua pluralidade, energia incessante e riqueza gastronomia. Espero que você tenha gostado da navegação fluida e visual limpo que preparei para este site!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SampaExplore. Todos os direitos reservados. Desenvolvido para o projeto escolar/acadêmico.</p>
+    </footer>
+
+    <div vlibras-widget class="enabled">
+        <div class="vw-access-button tbl-right"></div>
+        <div class="vw-plugin-wrapper">
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+        const toggleBtn = document.getElementById('dark-mode-toggle');
+        if (localStorage.getItem('dark-mode') === 'enabled') {
+            document.body.classList.add('dark-theme');
+            toggleBtn.textContent = '☀️';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                localStorage.setItem('dark-mode', 'enabled');
+                toggleBtn.textContent = '☀️';
+            } else {
+                localStorage.setItem('dark-mode', 'disabled');
+                toggleBtn.textContent = '🌙';
+            }
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.querySelector('.page-flip-overlay');
+            overlay.classList.add('animate-flip');
+        });
+
+        window.onload = function() {
+            try {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            } catch (error) {
+                console.error("Falha ao inicializar o componente VLibras:", error);
+            }
+        };
+    </script>
+</body>
+</html>
