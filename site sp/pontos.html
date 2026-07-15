@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Paulo - Pontos Turísticos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <div class="page-flip-overlay"></div>
+    <button id="dark-mode-toggle" aria-label="Alternar modo escuro">🌙</button>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>Sampa<span>Explore</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pontos.html" class="active">Pontos Turísticos</a></li>
+                    <li><a href="sobre.html">Sobre Mim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="page-title">Pontos Turísticos Imperdíveis</h2>
+        <p class="page-subtitle">Selecionamos três dos locais mais icônicos para você começar a explorar a capital paulista.</p>
+
+        <section class="grid-pontos">
+            <article class="card-ponto">
+                <div class="card-img-wrapper">
+                    <span class="card-tag">Centro</span>
+                    <img src="./imagens/imagem 1.jpg" alt="Avenida Paulista">
+                </div>
+                <div class="card-info">
+                    <h3>Avenida Paulista</h3>
+                    <p>O coração financeiro e cultural da cidade. Aos domingos, ela é fechada para carros e se torna um enorme parque de lazer repleto de artistas de rua, ciclistas e pedestres.</p>
+                </div>
+            </article>
+
+            <article class="card-ponto">
+                <div class="card-img-wrapper">
+                    <span class="card-tag">Lazer</span>
+                    <img src="./imagens/imagem 2.webp" alt="Parque do Ibirapuera">
+                </div>
+                <div class="card-info">
+                    <h3>Parque do Ibirapuera</h3>
+                    <p>Eleito um dos melhores parques urbanos do mundo, o "Ibira" é o refúgio verde perfeito para praticar esportes, fazer piqueniques ou visitar museus como o MAM e o MAC.</p>
+                </div>
+            </article>
+
+            <article class="card-ponto">
+                <div class="card-img-wrapper">
+                    <span class="card-tag">Gastronomia</span>
+                    <img src="./imagens/imagem 3.webp" alt="Mercado Municipal">
+                </div>
+                <div class="card-info">
+                    <h3>Mercado Municipal</h3>
+                    <p>O local ideal para os amantes da gastronomia. Famoso por sua arquitetura com vitrais importados e, claro, pelo tradicional e gigante sanduíche de mortadela.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SampaExplore. Todos os direitos reservados. Desenvolvido para o projeto escolar/acadêmico.</p>
+    </footer>
+
+    <div vlibras-widget class="enabled">
+        <div class="vw-access-button tbl-right"></div>
+        <div class="vw-plugin-wrapper">
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+        const toggleBtn = document.getElementById('dark-mode-toggle');
+        if (localStorage.getItem('dark-mode') === 'enabled') {
+            document.body.classList.add('dark-theme');
+            toggleBtn.textContent = '☀️';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                localStorage.setItem('dark-mode', 'enabled');
+                toggleBtn.textContent = '☀️';
+            } else {
+                localStorage.setItem('dark-mode', 'disabled');
+                toggleBtn.textContent = '🌙';
+            }
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            const overlay = document.querySelector('.page-flip-overlay');
+            overlay.classList.add('animate-flip');
+        });
+
+        window.onload = function() {
+            try {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            } catch (error) {
+                console.error("Falha ao inicializar o componente VLibras:", error);
+            }
+        };
+    </script>
+</body>
+</html>
